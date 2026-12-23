@@ -8,6 +8,8 @@ Part 2 of the SecureLife demo series. The native Amazon Connect AI agent (former
 | **2** | **Knowledge base answers with the Retrieve tool** | this repo |
 | 3 | Self-service on the caller's own policy (coming next) | — |
 
+Full walkthrough: [Amazon Connect AI agent knowledge base (kloudmint.com)](https://kloudmint.com/blog/amazon-connect-ai-agent-knowledge-base/)
+
 > SecureLife is a fictional company. The documents in `kb-docs/` are demo content, not real insurance terms.
 
 ## What the caller experiences
@@ -27,6 +29,8 @@ The AI agent:
 - adds the questions it already answered to the summary the agent sees.
 
 ## Architecture
+
+![Architecture](docs/architecture.png)
 
 ```mermaid
 flowchart LR
