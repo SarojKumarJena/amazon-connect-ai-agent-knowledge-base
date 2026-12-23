@@ -1,0 +1,17 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install boto3 pyyaml
+      - name: Script compiles and shows help
+        run: python -m py_compile kb_setup.py && python kb_setup.py -h
+      - name: Prompt is valid YAML and uses the Retrieve tool
+        run: python -c "import yaml;t=yaml.safe_load(open('ai-agent/orchestration-prompt.yaml'))['system'];assert 'Retrieve' in t and 'SendOtp' in t"
+      - name: Knowledge base files are a supported type
+        run: python -c "import glob,sys;f=glob.glob('kb-docs/*');bad=[x for x in f if not x.lower().endswith(('.pdf','.txt','.docx','.html','.htm'))];sys.exit(bad or not f)"
